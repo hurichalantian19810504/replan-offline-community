@@ -1,0 +1,11 @@
+{
+  "minutes": 90,
+  "reserve": 10,
+  "tasks": [
+    {"id": "mic", "title": "话筒逐席试听", "minutes": 15, "done": 15, "finished": true, "value": 9},
+    {"id": "video", "title": "切换演示信号源", "minutes": 25, "done": 10, "value": 8},
+    {"id": "remote", "title": "远端通话与回声检查", "minutes": 25, "done": 0, "value": 10},
+    {"id": "backup", "title": "备用电脑投屏验证", "minutes": 15, "done": 0, "value": 6},
+    {"id": "labels", "title": "整理线缆标签", "minutes": 20, "done": 0, "value": 3}
+  ]
+}

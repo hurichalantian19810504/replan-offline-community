@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Replan Offline</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="planner.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Replan Offline</div>
+    <div class="tools"><span class="local" data-l="local"></span><button id="language" lang="en">English</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 data-l="heading"></h1><p data-l="lead"></p></div>
+      <div class="tools">
+        <button id="sample" data-l="example"></button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="load" data-l="load"></button>
+        <button id="save" class="primary" data-l="save"></button>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <div class="columns">
+      <section class="paper">
+        <div class="line"><h2 data-l="input"></h2><span id="counter"></span></div>
+        <div class="times">
+          <label><span data-l="window"></span><input type="number" id="minutes" min="0" max="1440" required></label>
+          <label><span data-l="reserve"></span><input type="number" id="reserve" min="0" max="1440" required></label>
+          <div id="presets" class="tools"><button>60</button><button>90</button><button>120</button></div>
+        </div>
+        <div class="task labels" aria-hidden="true">
+          <span data-l="finished"></span><span data-l="name"></span><span data-l="estimate"></span><span data-l="done"></span><span data-l="value"></span>
+        </div>
+        <div id="tasks"></div>
+        <div class="line new"><button id="add" data-l="add"></button><button id="undo" data-l="undo" disabled></button></div>
+        <p class="hint" data-l="legend"></p>
+      </section>
+      <aside>
+        <section class="total">
+          <div class="line"><h2 data-l="result"></h2><span id="points"></span></div>
+          <div class="big"><b id="planned">–</b><span data-l="minutes"></span></div>
+          <div id="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="metric"><span><b id="spent">–</b><small data-l="past"></small></span>
+            <span><b id="newTime">–</b><small data-l="future"></small></span>
+            <span><b id="free">–</b><small data-l="free"></small></span></div>
+          <p id="warning" hidden></p>
+          <p id="status" aria-live="polite"></p>
+        </section>
+        <section class="paper picks">
+          <div class="line"><h2 data-l="items"></h2><button id="report" data-l="export"></button></div>
+          <div id="groups"></div>
+        </section>
+      </aside>
+    </div>
+    <details><summary data-l="method"></summary><p data-l="explain"></p></details>
+    <footer data-l="privacy"></footer>
+  </main>
+</body>
+</html>
